@@ -10,7 +10,7 @@ Feedback Desk guide
 
 # Build Feedback Desk, one exercise at a time
 
-21 short exercises in 7 phases. Each one adds a working piece, and after Exercise 21 your files match the finished project line for line: {{total-lines}} lines in `index.html`, six CSS files and five JavaScript files that fetch, show, search, add, edit and delete comments from JSONPlaceholder.
+17 short exercises in 4 phases: one step for each CSS and JavaScript file, in the order the page loads them. After Exercise 17 your files match the finished project line for line: {{total-lines}} lines in `index.html`, six CSS files and five JavaScript files that fetch, show, search, add, edit and delete comments from JSONPlaceholder.
 
 1. **Try it first**  
    Read the problem and write the code yourself.
@@ -31,7 +31,7 @@ PBDIT12_FinalProject/
 │   ├── form.css       #   add/edit form
 │   ├── popups.css     #   details dialog, toast
 │   └── responsive.css #   media queries (always last)
-├── js/                # Phases 4–7: the behavior, split by job
+├── js/                # Phase 4: the behavior, split by job
 │   ├── setup.js       #   settings, state, page elements, helpers (first)
 │   ├── api.js         #   GET, POST, PUT, DELETE
 │   ├── render.js      #   drawing the list, search and filter
@@ -281,7 +281,7 @@ The same form both **adds** and **edits** comments: JavaScript changes its headi
 Hint
 
 - `novalidate` turns off the browser’s own error popups, so your JavaScript can show clearer messages.
-- Each error paragraph’s `id` is the field’s `id` plus `-error`. Exercise 19 depends on this pattern.
+- Each error paragraph’s `id` is the field’s `id` plus `-error`. Exercise 16 depends on this pattern.
 - Wrap each label, input and error in `<div class="field">`. The email and comment fields also get `field-wide`.
 - The About text must say changes are **not** saved on the server. The brief requires explaining this limitation.
 
@@ -343,13 +343,13 @@ Solution and explanation
 
 Phase 3 Exercises 7–12
 
-## CSS: the design
+## CSS: one file at a time
 
-Fill in the six files in `css/`. Save after each exercise and refresh to watch the page change.
+Fill in the six files in `css/`, in the same order `index.html` links them. That order is the **cascade**: when two rules are equally specific, the file loaded later wins. Save after each exercise and refresh to watch the page change.
 
 Builds
 
-`css/base.css`, `layout.css`, `comments.css`, `form.css`, `popups.css`, `responsive.css`
+`css/base.css` → `layout.css` → `comments.css` → `form.css` → `popups.css` → `responsive.css`
 
 Checkpoint
 
@@ -357,31 +357,35 @@ The page has the navy header, the fonts, the toolbar and the form, and stacks in
 
 Exercise 7
 
-### Variables, base styles, buttons and fields
+### base.css: variables, base styles, buttons and fields
 
 css/base.css CSS Best practice
 
 #### Problem
 
-Write `css/base.css`:
+Write `css/base.css`, the foundation every other file builds on:
 
 - a header comment saying what the file holds
 - color, font and radius **variables** on `:root` (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--teal`, `--teal-dark`, `--highlight`, `--danger`, `--danger-bg`, `--font-head`, `--font-body`, `--radius-sm`, `--radius-lg`)
-- `box-sizing: border-box` on every element, and base styles for `body`, headings, links and `code`
+- `box-sizing: border-box` on every element, and base styles for `html`, `body`, headings, links and `code`
 - a `.wrap` class that centers content at a maximum of 960px
 - `.visually-hidden`, `:focus-visible`, and button classes `.btn`, `.btn-primary` and `.btn-ghost`
-- the shared form-field styles (`.field`, its label, and its inputs, selects and textareas, with a teal border on focus). The search toolbar and the form both use them, so they live here.
+- the shared form-field styles (`.field`, its label, and its inputs, selects and textareas, with a teal border on focus)
 
 #### Why it matters
 
-Variables are your paint palette: choose `--ink` once, then use `var(--ink)` everywhere, in all six files. To change the app’s main color, you change one line.
+Variables are your paint palette: choose `--ink` once, then use `var(--ink)` in all six files. To change the app’s main color, you change one line. That only works because `base.css` loads first.
+
+#### Expected result
+
+The fonts and the light grey-blue background appear, and the buttons and inputs get their shape. The layout is still plain.
 
 Hint
 
 - Variables are defined like `--ink: #1d3557;` and used like `color: var(--ink);`.
 - `*, *::before, *::after { box-sizing: border-box; }` makes widths include padding and borders.
 - `scroll-padding-top: 80px` on `html` stops nav links from hiding headings under the sticky header.
-- Styles used by more than one part of the page belong in `base.css`.
+- Styles used by more than one part of the page (buttons, fields) belong here.
 
 Solution and explanation
 
@@ -389,27 +393,36 @@ Solution and explanation
 
 #### Explanation
 
-- **`:root`** The top of the page. Variables here can be used anywhere, in any CSS file loaded after this one.
+- **`:root`** The top of the page. Variables here can be used in any CSS file loaded after this one.
 - **`box-sizing: border-box`** The box-model fix: a 200px box stays 200px even with padding.
 - **`.wrap`** `max-width: 960px` plus `margin: 0 auto` centers the content with room on the sides.
 - **`:focus-visible`** A teal outline for keyboard users, so they can see where they are.
-- **Shared fields** Written once here, used by the search box in `comments.css` and the form in `form.css`.
+- **Shared fields** Written once here, used by both the search toolbar and the form.
 
 - [ ] Mark exercise 7 as done
 
 Exercise 8
 
-### The page frame: header, intro, About and footer
+### layout.css: header, intro, About and footer
 
 css/layout.css CSS Responsive
 
 #### Problem
 
-Write `css/layout.css`. Style the header so it **sticks** to the top while scrolling, with the logo on the left and the menu on the right. Style the nav links and the intro heading, which should grow with the screen but stay between 2rem and 3.1rem. Then style the About section and the navy footer.
+Write `css/layout.css`, the frame around the content:
+
+- a header that **sticks** to the top while scrolling, with the logo on the left and the menu on the right
+- the nav links, with a light background on hover
+- the intro heading, which grows with the screen but stays between 2rem and 3.1rem
+- the About section and the navy footer
 
 #### Why it matters
 
 This is your first **Flexbox** layout, one of the techniques the brief asks for. Everything that frames the page, top to bottom, lives in this one file.
+
+#### Expected result
+
+A navy header with the logo and menu in one row, a big intro heading, and a navy footer at the bottom.
 
 Hint
 
@@ -432,34 +445,40 @@ Solution and explanation
 
 Exercise 9
 
-### The toolbar and comment list
+### comments.css: toolbar, comment list and states
 
-css/comments.css CSS Responsive
+css/comments.css CSS Responsive Validation
 
 #### Problem
 
-Start `css/comments.css`. Use **CSS Grid** for the toolbar (search box takes the free space, dropdown is 220px) and for each comment row (48px avatar, flexible text, buttons). Also:
+Write `css/comments.css`, everything in the Comments section:
 
-- hide the list’s box when it’s `:empty`
-- give comments added this session (class `is-local`) a teal bar on the left
-- show only two lines of each comment’s text
-- make search matches (`<mark>`) look like a highlighter stroke
-- style the View, Edit and Delete buttons (`.action-btn`, with `.danger` in red)
+- the toolbar as a **CSS Grid**: the search box takes the free space, the dropdown is 220px
+- each comment row as a grid: 48px avatar, flexible text, buttons
+- hide the list’s box when it’s `:empty`, and give comments added this session (class `is-local`) a teal bar on the left
+- show only two lines of each comment’s text, and make search matches (`<mark>`) look like a highlighter stroke
+- the View, Edit and Delete buttons (`.action-btn`, with `.danger` in red)
+- the loading and error boxes (`.state-box`, `.state-error`), making sure `[hidden]` boxes really disappear, a spinning circle (`.spinner`) using `@keyframes`, and the dashed empty-state box
 
 #### Why it matters
 
-Grid is like drawing columns on paper. It’s the second layout technique the brief asks for, and it keeps every comment row perfectly aligned.
+Grid is like drawing columns on paper. It’s the second layout technique the brief asks for, and it keeps every comment row perfectly aligned. The loading and error styles are what users see while waiting and when something fails.
+
+#### Expected result
+
+The search box and dropdown sit side by side in a white box. The comment list is still empty, because JavaScript fills it later.
 
 Hint
 
-- `grid-template-columns: 1fr 220px;` makes two columns: one flexible, one fixed.
-- `1fr` means “one share of the remaining space”; `auto` means “just wide enough for the content”.
+- `grid-template-columns: 1fr 220px;` makes two columns: one flexible, one fixed. `auto` means “just wide enough for the content”.
 - Two-line clamp: `display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;`.
 - A highlighter look: a `linear-gradient` background that’s transparent at the top and bottom.
+- `display: flex` overrides the `hidden` attribute, so add `.state-box[hidden] { display: none; }`.
+- A spinner is a circle with one colored side: `border-top-color: var(--teal);` plus `animation: spin 0.8s linear infinite;`.
 
 Solution and explanation
 
-{{code css/comments.css 1-150}}
+{{file css/comments.css}}
 
 #### Explanation
 
@@ -467,64 +486,65 @@ Solution and explanation
 - **`min-width: 0`** Lets long emails wrap inside the grid instead of pushing the layout wider.
 - **`box-shadow: inset 4px 0 0`** A colored bar inside the left edge, without changing the row’s size.
 - **`mark` gradient** Yellow only in the middle band of the line, like a real highlighter pen.
+- **`.state-box[hidden]`** Fixes a common bug: CSS `display` beats the `hidden` attribute unless you handle it.
+- **`@keyframes spin`** Rotates the circle to 360°, forever.
 
 - [ ] Mark exercise 9 as done
 
 Exercise 10
 
-### Loading, error and empty states, plus the form
+### form.css: the add/edit form
 
-css/comments.css · css/form.css CSS Validation
+css/form.css CSS Validation
 
 #### Problem
 
-At the end of `css/comments.css`, style:
+Write `css/form.css`:
 
-- the loading and error boxes (`.state-box`, `.state-error`), making sure `[hidden]` boxes really disappear
-- a spinning circle (`.spinner`) using `@keyframes`
-- the dashed empty-state box
-
-Then write `css/form.css`:
-
-- the form section, with a teal glow when it has the class `is-editing`
-- a two-column form grid (180px and the rest), red borders on `.field.has-error` inputs, and red `.field-error` text
-- the character counter and the button row
+- the form section as a white card, with a teal glow when it has the class `is-editing`
+- a two-column form grid (180px and the rest), where `.field-wide` spans both columns
+- red borders on `.field.has-error` inputs, and red `.field-error` text
+- the character counter and the row of buttons
 
 #### Why it matters
 
-These styles are what users see while waiting, when something fails, and when they make a mistake. Clear states are part of good error handling, not just decoration.
+These styles are what users see when they make a mistake. Clear error states are part of good validation, not just decoration.
+
+#### Expected result
+
+The form shows Post number and Comment title side by side, with Email and Comment full width below.
 
 Hint
 
-- `display: flex` overrides the `hidden` attribute, so add `.state-box[hidden] { display: none; }`.
-- A spinner is a circle with one colored side: `border-top-color: var(--teal);` plus `animation: spin 0.8s linear infinite;`.
-- Give `.field-error` a `min-height` so the form doesn’t jump when a message appears.
 - The basic field look is already in `base.css`. `form.css` only adds what’s special to the form.
+- `grid-column: 1 / -1;` makes an item stretch from the first column line to the last.
+- Give `.field-error` a `min-height` so the form doesn’t jump when a message appears.
 
 Solution and explanation
-
-{{code css/comments.css 152-202}}
 
 {{file css/form.css}}
 
 #### Explanation
 
-- **`.state-box[hidden]`** Fixes a common bug: CSS `display` beats the `hidden` attribute unless you handle it.
-- **`@keyframes spin`** Rotates the circle to 360°, forever.
 - **`.field.has-error input`** JavaScript adds `has-error` to a field; CSS turns its border red.
 - **`.form-section.is-editing`** A visual cue that you’re changing an existing comment, not adding one.
+- **`min-height: 1.3em`** Keeps space for the error message, so nothing moves when it appears.
 
 - [ ] Mark exercise 10 as done
 
 Exercise 11
 
-### The details popup and toast
+### popups.css: the details dialog and toast
 
 css/popups.css CSS
 
 #### Problem
 
-Write `css/popups.css`. Style the details `<dialog>` (max 560px wide, with a darkened backdrop), its description list and buttons, and the toast message pinned to the bottom center of the screen (red when it has `is-error`).
+Write `css/popups.css`:
+
+- the details `<dialog>`: max 560px wide, with a darkened backdrop
+- its description list (labels in a 120px column), the body text and the buttons
+- the toast message pinned to the bottom center of the screen, red when it has `is-error`
 
 #### Why it matters
 
@@ -534,7 +554,7 @@ Hint
 
 - The dark area behind a dialog is styled with `.details-dialog::backdrop`.
 - Center a fixed element: `left: 50%; transform: translateX(-50%);`.
-- Put the dialog’s padding on the `article` inside it, so clicks on the backdrop can be detected in Exercise 21.
+- Put the dialog’s padding on the `article` inside it, so clicks on the backdrop can be detected in Exercise 17.
 
 Solution and explanation
 
@@ -545,12 +565,13 @@ Solution and explanation
 - **`::backdrop`** A built-in pseudo-element for the area behind an open dialog.
 - **`position: fixed`** The toast stays at the bottom of the screen even while you scroll.
 - **`width: min(560px, calc(100% - 2rem))`** 560px on desktop, but never wider than the screen on phones.
+- **Nothing to see yet** The dialog and toast stay hidden until JavaScript opens them.
 
 - [ ] Mark exercise 11 as done
 
 Exercise 12
 
-### Media queries: make it responsive
+### responsive.css: media queries
 
 css/responsive.css CSS Responsive
 
@@ -568,14 +589,13 @@ This is the brief’s responsive design requirement. A media query is an “if�
 
 #### Expected result
 
-Checkpoint: fully styled. The list area is empty because the JavaScript files are still empty.
+Checkpoint: fully styled, and in phone view (F12, then **Ctrl+Shift+M**) everything stacks into one column. The list area is empty because the JavaScript files are still empty.
 
 Hint
 
 - Syntax: `@media (max-width: 720px) { .toolbar { grid-template-columns: 1fr; } }`.
 - To move the buttons under the text: `.comment-actions { grid-column: 2; flex-direction: row; }`.
 - These rules only work because `responsive.css` is linked last. Move its link higher and the phone layout breaks.
-- Test with F12, then **Ctrl+Shift+M**, and pick a phone.
 
 Solution and explanation
 
@@ -585,144 +605,49 @@ Solution and explanation
 
 - **`max-width: 720px`** The rules inside apply only on screens 720px wide or narrower.
 - **`grid-template-columns: 1fr`** One column: things stack on top of each other.
-- **Linked last** A media query adds no extra specificity, so it wins only by coming later than the rule it replaces.
+- **Linked last** A media query adds no extra specificity, so it wins only by coming later than the rule it replaces. That’s the cascade at work.
 - **`prefers-reduced-motion`** Respects users whose devices ask for less animation.
 
 - [ ] Mark exercise 12 as done
 
-Phase 4 Exercises 13–15
+Phase 4 Exercises 13–17
 
-## JavaScript foundations
+## JavaScript: one file at a time
 
-Set up the app’s state, find the page elements, and write small helpers the rest of the code relies on. All of it goes in `js/setup.js`, the file that loads first.
+Fill in the five files in `js/`, in the same order `index.html` loads them. All five share one set of variables and functions, like five pages of one notebook, so each file can use what the files before it created. Nothing runs on its own until `main.js`, so until then you test each file from the Console.
 
 Builds
 
-`js/setup.js` sections 1–3
+`js/setup.js` → `api.js` → `render.js` → `form.js` → `main.js`
 
 Checkpoint
 
-In the DevTools console, `API_URL`, `commentList` and `appendHighlighted()` all work.
+All nine final tests pass: search, filter, view, validation, add, edit, delete, Show more and phone view.
 
 Exercise 13
 
-### Settings and app state
-
-js/setup.js JavaScript
-
-#### Problem
-
-Start `js/setup.js` with a header comment saying what the file holds and that it loads first. Then add:
-
-- constants: `API_URL` (the comments endpoint), `PAGE_SIZE` (12), `SERVER_MAX_ID` (500)
-- state variables: `comments` (empty array), `visibleCount` (starts at `PAGE_SIZE`), `editingId` (`null`), `nextLocalId` (501) and `toastTimer` (`null`)
-- `AVATAR_COLORS`: an array of six hex colors
-
-#### Why it matters
-
-The `comments` array is the app’s notepad. JSONPlaceholder doesn’t save changes, so every add, edit and delete is written here, and the screen is always drawn from it. Because `setup.js` loads first, all four other files can read and change it.
-
-Check it: open the page, press F12 → Console, and type each line
-
-```
-API_URL
-nextLocalId
-comments
-```
-
-Expected output
-
-```
-'https://jsonplaceholder.typicode.com/comments'
-501
-[]
-```
-
-Hint
-
-- Use `const` for values that never get replaced and `let` for values that change.
-- `nextLocalId` can be written as `SERVER_MAX_ID + 1`, so it updates if the limit changes.
-
-Solution and explanation
-
-{{code js/setup.js 1-19}}
-
-#### Explanation
-
-- **`API_URL`** Written once, used by every request. If the address changes, you change one line.
-- **`SERVER_MAX_ID = 500`** The server has comments 1 to 500. Any higher id is one we created.
-- **`editingId = null`** `null` means the form is adding; a number means it’s editing that comment.
-- **`const` vs `let`** `comments` is `let` because Exercise 16 replaces the whole array.
-
-- [ ] Mark exercise 13 as done
-
-Exercise 14
-
-### DOM references
-
-js/setup.js JavaScript
-
-#### Problem
-
-Below the settings in `js/setup.js`, find every element the app needs with `document.getElementById` and save each in a `const`: the search and filter controls, result count, loading and error boxes, retry button, comment list, empty state and Show more button; the form section, heading, form, four inputs, character counter, submit and cancel buttons; the dialog and its two buttons; and the toast.
-
-#### Why it matters
-
-Finding an element once and saving it is like saving a number in your phone’s contacts: you don’t search the whole page every time you need it. Saving them in the first file means every other file can use them.
-
-Check it: refresh, then in the Console type
-
-```
-commentList
-[searchInput, form, toast, detailsDialog].includes(null)
-```
-
-Expected output
-
-```
-<ol id="comment-list" class="comment-list"></ol>
-false
-```
-
-Hint
-
-- Pattern: `const searchInput = document.getElementById("search-input");`.
-- Name each variable after what it is, in camelCase: `commentList`, `submitBtn`.
-- Each `id` must match `index.html` exactly, including dashes.
-
-Solution and explanation
-
-{{code js/setup.js 21-49}}
-
-#### Explanation
-
-- **Why `const`** The variable always points to the same element, even when the element’s content changes.
-- **A typo here** `getElementById` returns `null`, and the console later says “Cannot read properties of null”.
-
-- [ ] Mark exercise 14 as done
-
-Exercise 15
-
-### Helper functions
+### setup.js: settings, state, elements and helpers
 
 js/setup.js JavaScript Accessibility
 
 #### Problem
 
-At the end of `js/setup.js`, add small helpers:
+Write `js/setup.js`, the file that loads first. Give it a header comment, then three sections:
 
-- `showToast(message, isError = false)`: shows the message, adds the red style if `isError`, and hides it after 3.5 seconds
-- `showLoading(isLoading)`, `showError(message)` and `hideError()`
-- `findCommentById(id)` and `isLocalComment(id)` (true for ids above 500)
-- `appendHighlighted(element, text, searchTerm)`: adds the text to the element, wrapping every match of the search term (ignoring capitals) in `<mark>`
+- **1. Settings and app state:** constants `API_URL` (the comments endpoint), `PAGE_SIZE` (12), `SERVER_MAX_ID` (500); state variables `comments` (empty array), `visibleCount` (starts at `PAGE_SIZE`), `editingId` (`null`), `nextLocalId` (501) and `toastTimer` (`null`); and `AVATAR_COLORS`, an array of six hex colors
+- **2. DOM references:** find every element the app needs with `document.getElementById` and save each in a `const`: the search and filter controls, result count, loading and error boxes, retry button, comment list, empty state and Show more button; the form section, heading, form, four inputs, character counter, submit and cancel buttons; the dialog and its two buttons; and the toast
+- **3. Helper functions:** `showToast(message, isError = false)` (hides itself after 3.5 seconds), `showLoading(isLoading)`, `showError(message)`, `hideError()`, `findCommentById(id)`, `isLocalComment(id)` (true for ids above 500), and `appendHighlighted(element, text, searchTerm)`, which adds the text to the element and wraps every match of the search term (ignoring capitals) in `<mark>`
 
 #### Why it matters
 
-Small, named functions keep the rest of the code readable, which the brief lists under code quality. `appendHighlighted` also protects the page: it never uses `innerHTML` with user text.
+The `comments` array is the app’s notepad. JSONPlaceholder doesn’t save changes, so every add, edit and delete is written here, and the screen is always drawn from it. Because `setup.js` loads first, the other four files can all use what it creates. `appendHighlighted` also protects the page: it never uses `innerHTML` with user text.
 
-Check it: refresh, then in the Console type
+Check it: open the page, press F12 → Console, and type each line
 
 ```
+API_URL
+comments
+[searchInput, form, toast, detailsDialog].includes(null)
 const p = document.createElement("p");
 appendHighlighted(p, "Dolor sit amet, dolor", "dolor");
 p.innerHTML
@@ -733,6 +658,11 @@ showToast("Hello from the console")
 Expected output
 
 ```
+'https://jsonplaceholder.typicode.com/comments'
+[]
+false
+undefined
+undefined
 '<mark>Dolor</mark> sit amet, <mark>dolor</mark>'
 true
 undefined   ← and a toast appears at the bottom for 3.5 seconds
@@ -740,54 +670,40 @@ undefined   ← and a toast appears at the bottom for 3.5 seconds
 
 Hint
 
+- Use `const` for values that never get replaced and `let` for values that change. `nextLocalId` can be written as `SERVER_MAX_ID + 1`.
+- Element pattern: `const searchInput = document.getElementById("search-input");`. Each `id` must match `index.html` exactly.
 - `setTimeout(() => { ... }, 3500)` runs code after 3.5 seconds; `clearTimeout` cancels an older timer.
 - `comments.find((comment) => comment.id === id)` returns the first match, or `undefined`.
-- For highlighting: lowercase both strings, then loop with `indexOf(term, start)` until it returns `-1`.
-- `element.append("text")` adds plain text; `document.createElement("mark")` makes the highlight.
+- For highlighting: lowercase both strings, then loop with `indexOf(term, start)` until it returns `-1`. `element.append("text")` adds plain text.
 
 Solution and explanation
 
-{{code js/setup.js 51-116}}
+{{file js/setup.js}}
 
 #### Explanation
 
+- **`SERVER_MAX_ID = 500`** The server has comments 1 to 500. Any higher id is one we created.
+- **`editingId = null`** `null` means the form is adding; a number means it’s editing that comment.
+- **Saving elements in `const`s** Like saving a number in your phone’s contacts: you don’t search the whole page every time. A typo in an `id` gives `null`, and later “Cannot read properties of null”.
 - **`clearTimeout(toastTimer)`** If two messages come quickly, the second one isn’t hidden early by the first one’s timer.
-- **The `while` loop** Adds the text before a match, the match in `<mark>`, then searches again from after the match.
 - **`textContent`, not `innerHTML`** If someone types `<script>` into a comment, it shows as text instead of running as code.
-- **Like a highlighter** Copy the normal words, and switch to the yellow pen every time you reach the search word.
 
-- [ ] Mark exercise 15 as done
+- [ ] Mark exercise 13 as done
 
-Phase 5 Exercise 16
+Exercise 14
 
-## Talk to the API
-
-Write the four functions that send GET, POST, PUT and DELETE requests, and start the app.
-
-Builds
-
-`js/api.js`, and the start of `js/main.js`
-
-Checkpoint
-
-Refreshing shows the red error box on purpose, and `createComment()` works from the console.
-
-Exercise 16
-
-### GET, POST, PUT and DELETE
+### api.js: GET, POST, PUT and DELETE
 
 js/api.js JavaScript API Error handling
 
 #### Problem
 
-In `js/api.js`, add a header comment and four `async` functions:
+Write `js/api.js` with a header comment and four `async` functions:
 
 - `fetchComments()`: show loading, hide errors, clear the list; **GET** `API_URL`; check `response.ok`; save the JSON into `comments`; then call `populatePostFilter()` and `renderComments()`. On any error, log it and show a friendly message. Always hide loading at the end.
 - `createComment(commentData)`: **POST** the data as JSON, give the result your own id from `nextLocalId`, add it to the **start** of `comments`, and return it
 - `updateComment(id, commentData)`: **PUT** the updated comment (only for server comments, ids 1–500), then replace it in `comments`
 - `deleteComment(id)`: **DELETE** (only for server comments), then remove it from `comments`
-
-Then start `js/main.js`: a header comment saying it loads last, and section 9 at the **very bottom**: a comment line and `fetchComments();`.
 
 #### Why it matters
 
@@ -797,15 +713,14 @@ Check it: refresh, then in the Console type
 
 ```
 await createComment({ postId: 1, name: "Test comment", email: "me@example.com", body: "Hello from the console" })
-comments.length
+fetchComments()
 ```
 
 Expected output
 
 ```
-GET failed: ReferenceError: populatePostFilter is not defined   ← red, on page load
 {postId: 1, name: 'Test comment', email: 'me@example.com', body: 'Hello from the console', id: 501}
-501
+GET failed: ReferenceError: populatePostFilter is not defined   ← red
 ```
 
 The red error box on the page is **expected**. The GET worked, but `fetchComments` then calls `populatePostFilter`, which you write next, in `render.js`. Your `try`/`catch` caught it and showed a friendly message instead of crashing. That’s error handling doing its job.
@@ -822,10 +737,6 @@ Solution and explanation
 
 {{file js/api.js}}
 
-{{code js/main.js 1-2 | the top of main.js}}
-
-{{code js/main.js 94-96 | at the very bottom of main.js}}
-
 #### Explanation
 
 - **`async` / `await`** `await` waits for the server without freezing the page, like waiting for your number at a fast-food counter.
@@ -834,34 +745,21 @@ Solution and explanation
 - **`JSON.stringify` / `response.json()`** One turns an object into JSON text to send; the other turns JSON text back into an object.
 - **`unshift`** Adds the new comment to the start of the array, so it shows first.
 - **Skipping PUT/DELETE for ids above 500** Those comments don’t exist on the server, so it would answer with an error. They’re updated locally only.
-- **Calling a function from another file** `fetchComments` lives in `api.js` but runs from `main.js`. That works because `main.js` loads after `api.js`.
-- **Section 9 stays last** From now on, everything you add to `main.js` goes **above** the `9. Start the app` comment.
+- **Using `setup.js`** `API_URL`, `comments`, `showLoading` and the rest come from the file loaded before this one.
 
-- [ ] Mark exercise 16 as done
+- [ ] Mark exercise 14 as done
 
-Phase 6 Exercises 17–18
+Exercise 15
 
-## Show and search the comments
-
-Turn the `comments` array into elements on the page, then filter them by search text and post number. Both go in `js/render.js`.
-
-Builds
-
-`js/render.js` sections 5 and 6
-
-Checkpoint
-
-Refreshing shows “Showing 12 of 500 comments” and the first 12 comments.
-
-Exercise 17
-
-### Render the comments
+### render.js: draw the list, search and filter
 
 js/render.js JavaScript Accessibility
 
 #### Problem
 
-In `js/render.js`, add a header comment and the rendering section:
+Write `js/render.js` with a header comment and two sections.
+
+**5. Rendering:**
 
 - `populatePostFilter()`: collect each post number once, sort them, and add an option for each to the dropdown, keeping the current choice
 - `createCommentItem(comment, searchTerm)`: build an `<li class="comment-item">` with `data-id`, an avatar (first letter of the email, colored by post), the title, post tag, email, a two-line body, and View/Edit/Delete buttons
@@ -869,28 +767,40 @@ In `js/render.js`, add a header comment and the rendering section:
 - `renderComments()`: get the filtered comments, take the first `visibleCount`, clear the list, append an item for each, update the count, and show or hide the empty message and Show more button
 - `openDetails(id)`: fill the dialog with one comment and call `showModal()`
 
+**6. Search and filter:**
+
+- `getFilteredComments()`: return only the comments that match the selected post (or all posts) **and** contain the search text in their title, email or body, ignoring capitals
+- `handleFilterChange()`: reset `visibleCount` to `PAGE_SIZE` and call `renderComments()`
+
 #### Why it matters
 
-Rendering is the brief’s DOM-manipulation requirement: creating elements from JSON data instead of typing them into the HTML.
+Rendering is the brief’s DOM-manipulation requirement: creating elements from JSON data instead of typing them into the HTML. The search box and dropdown together cover the search-or-filter requirement.
 
-Expected output after refreshing
+Check it: refresh, then in the Console type
 
 ```
-GET failed: ReferenceError: getFilteredComments is not defined
+await fetchComments()
+getFilteredComments().length
+searchInput.value = "dolor"; getFilteredComments().length
+postFilter.value = "3"; getFilteredComments().length
+openDetails(1)
 ```
 
-Still the red box, but the message changed. That’s progress: the code got one function further. The next exercise fixes it.
+#### Expected result
+
+Checkpoint: the first 12 comments appear with “Showing 12 of 500 comments”. The console checks give 500, then 359, then 4 (comments on Post 3 that contain “dolor”), and the details popup opens for comment 1. Buttons and the search box don’t respond to clicks yet; that’s `main.js`.
 
 Hint
 
 - `document.createElement("li")` makes an element; `parent.append(child)` puts it on the page.
 - `item.dataset.id = comment.id` writes `data-id="1"` on the element, so buttons know which comment they belong to.
 - `array.slice(0, visibleCount)` takes the first 12, 24, 36…
-- `element.hidden = true` hides it; `false` shows it.
+- `comments.filter((comment) => ...)` keeps the items where the arrow function returns `true`.
+- The dropdown’s value is text, so compare with `Number(selectedPost)`. An empty search should match everything: start with `term === "" || ...`.
 
 Solution and explanation
 
-{{code js/render.js 1-141}}
+{{file js/render.js}}
 
 #### Explanation
 
@@ -898,90 +808,33 @@ Solution and explanation
 - **`dataset`** Stores the comment’s id and the button’s action on the elements themselves.
 - **`postId % AVATAR_COLORS.length`** `%` gives the remainder, picking one of 6 colors; comments on the same post share a color.
 - **`commentList.innerHTML = ""`** Safe here: it clears the list, and no user text is involved.
-
-- [ ] Mark exercise 17 as done
-
-Exercise 18
-
-### Search and filter
-
-js/render.js JavaScript
-
-#### Problem
-
-At the end of `js/render.js`, add:
-
-- `getFilteredComments()`: return only the comments that match the selected post (or all posts) **and** contain the search text in their title, email or body, ignoring capitals
-- `handleFilterChange()`: reset `visibleCount` to `PAGE_SIZE` and call `renderComments()`
-
-#### Why it matters
-
-This is the brief’s search-or-filter requirement, and it uses both: free-text search and a dropdown filter, combined.
-
-Check it: refresh, then in the Console type
-
-```
-getFilteredComments().length
-searchInput.value = "dolor"; getFilteredComments().length
-postFilter.value = "3"; getFilteredComments().length
-```
-
-#### Expected result
-
-Checkpoint: the comments appear. The console checks give 500, then 359, then 4 (comments on Post 3 that contain “dolor”). Buttons and the search box don’t respond yet; that’s Exercise 21.
-
-Hint
-
-- `comments.filter((comment) => ...)` keeps the items where the arrow function returns `true`.
-- `text.toLowerCase().includes(term)` checks if one string contains another.
-- The dropdown’s value is text, so compare with `Number(selectedPost)`.
-- An empty search should match everything: start with `term === "" || ...`.
-
-Solution and explanation
-
-{{code js/render.js 143-166}}
-
-#### Explanation
-
-- **`trim().toLowerCase()`** Ignores extra spaces and capitals, so “ Dolor” finds “dolor”.
 - **`matchesPost && matchesSearch`** A comment must pass both tests to be shown.
 - **Reset to page one** A new search starts from the first 12 results.
 
-- [ ] Mark exercise 18 as done
+- [ ] Mark exercise 15 as done
 
-Phase 7 Exercises 19–21
+Exercise 16
 
-## The form and user actions
+### form.js: validate, add and edit
 
-Validate the form, add editing, saving and deleting, then connect everything with event listeners.
-
-Builds
-
-`js/form.js`, and the rest of `js/main.js`
-
-Checkpoint
-
-All nine final tests pass: search, filter, view, validation, add, edit, delete, Show more and phone view.
-
-Exercise 19
-
-### Validate the form
-
-js/form.js JavaScript Validation
+js/form.js JavaScript Validation Error handling
 
 #### Problem
 
-In `js/form.js`, add a header comment, then:
+Write `js/form.js` with a header comment, then:
 
 - `EMAIL_PATTERN`: a regular expression for a simple email check
 - `validateForm()`: return an object of error messages. Post number: required, a whole number from 1 to 100. Title: required, at least 3 characters. Email: required and matching the pattern. Comment: required, at least 10 characters. An empty object means valid.
 - `showFieldErrors(errors)`: for each of the four fields, write its message (or nothing) into its `-error` paragraph, toggle `has-error`, and set `aria-invalid`
 - `getFormData()`: return the four values, trimmed, with `postId` as a number
 - `updateCharCount()`: show “X / 500”
+- `startEditing(id)`: remember the id, fill the form with that comment, change the heading to “Edit comment #id” and the button to **Save changes**, show Cancel, add `is-editing`, and scroll to the form
+- `resetForm()`: undo all of that
+- `handleFormSubmit(event)`: stop the page reload, validate (focus the first bad field and stop if there are errors), disable the button, then call `updateComment` or `createComment`, show a toast, reset and re-render. On failure, show a red toast. Always re-enable the button.
 
 #### Why it matters
 
-The brief requires validating input and showing clear feedback. Returning an object of messages keeps the checking separate from the showing, so each function does one job.
+The brief requires validating input and showing clear feedback. Returning an object of messages keeps the checking separate from the showing, so each function does one job. `handleFormSubmit` connects the form to the API functions in `api.js`.
 
 Check it: refresh, then in the Console type
 
@@ -999,77 +852,38 @@ Expected output
 Hint
 
 - A simple email pattern: `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` means “text, @, text, a dot, text”.
-- `Number.isInteger(5)` is `true`; `Number.isInteger(2.5)` is `false`.
-- Keys with dashes need quotes: `errors["post-id"] = "..."`.
+- `Number.isInteger(5)` is `true`; `Number.isInteger(2.5)` is `false`. Keys with dashes need quotes: `errors["post-id"]`.
 - `classList.toggle("has-error", condition)` adds the class when the condition is true and removes it when false.
+- `event.preventDefault()` stops a form from reloading the page. `Object.keys(errors).length > 0` checks if there are errors.
+- Disable the button while saving: `submitBtn.disabled = true;`, so it can’t be clicked twice.
 
 Solution and explanation
 
-{{code js/form.js 1-71}}
+{{file js/form.js}}
 
 #### Explanation
 
 - **The `errors` object** Empty means valid; each failed rule adds one message under the field’s id.
-- **`EMAIL_PATTERN.test(email)`** Returns `true` for a match. The `!` flips it, so the error is added when it doesn’t match.
 - **`errors[fieldId] || ""`** The message if there is one, otherwise an empty string, which clears old errors.
 - **`aria-invalid`** Tells screen readers which fields have problems.
-
-- [ ] Mark exercise 19 as done
-
-Exercise 20
-
-### Edit, submit and delete
-
-js/form.js · js/main.js JavaScript API Error handling
-
-#### Problem
-
-At the end of `js/form.js`, add:
-
-- `startEditing(id)`: remember the id, fill the form with that comment, change the heading to “Edit comment #id” and the button to **Save changes**, show Cancel, add `is-editing`, and scroll to the form
-- `resetForm()`: undo all of that
-- `handleFormSubmit(event)`: stop the page reload, validate (focus the first bad field and stop if there are errors), disable the button, then call `updateComment` or `createComment`, show a toast, reset and re-render. On failure, show a red toast. Always re-enable the button.
-
-Then in `js/main.js`, below the header and above section 9, add:
-
-- `handleDelete(id, button)`: ask with `confirm()`, then call `deleteComment`, re-render and show a toast
-
-#### Why it matters
-
-These connect the form to the API functions from Exercise 16, completing create, update and delete.
-
-Hint
-
-- `event.preventDefault()` stops a form from reloading the page.
-- `Object.keys(errors).length > 0` checks if the errors object has anything in it.
-- Disable the button while saving: `submitBtn.disabled = true;`, so it can’t be clicked twice.
-- `confirm("Delete…?")` returns `true` for OK and `false` for Cancel.
-
-Solution and explanation
-
-{{code js/form.js 73-148}}
-
-{{code js/main.js 4-31}}
-
-#### Explanation
-
 - **`preventDefault()`** Without it, submitting reloads the page and everything is lost.
-- **Validate first** Nothing is sent until the input passes every rule.
 - **`try` / `catch` / `finally`** Cooking with a plan B: try the dish; if it burns, apologize; whatever happens, turn off the stove (re-enable the button).
-- **If you delete the comment you’re editing** `resetForm()` clears the form so you can’t save a comment that’s gone.
-- **Why `handleDelete` is in `main.js`** It uses `resetForm` from `form.js`, so it lives in the file that loads after it, next to the listener that calls it.
 
-- [ ] Mark exercise 20 as done
+- [ ] Mark exercise 16 as done
 
-Exercise 21
+Exercise 17
 
-### Event listeners: connect everything
+### main.js: delete, listeners and start the app
 
 js/main.js JavaScript Best practice
 
 #### Problem
 
-In `js/main.js`, below `handleDelete` and above section 9, add the listeners:
+Write `js/main.js`, the file that loads last. Give it a header comment, then:
+
+- `handleDelete(id, button)`: ask with `confirm()`, then call `deleteComment`, reset the form if that comment was being edited, re-render and show a toast
+
+**8. Event listeners:**
 
 - search box `input` and post dropdown `change` → `handleFilterChange`
 - Try again → `fetchComments`; Show more → add `PAGE_SIZE` to `visibleCount` and re-render
@@ -1078,18 +892,21 @@ In `js/main.js`, below `handleDelete` and above section 9, add the listeners:
 - clear a field’s error as soon as it becomes valid
 - dialog Close and Edit buttons, and close the dialog when its backdrop is clicked
 
+**9. Start the app:** `fetchComments();` as the very last line.
+
 #### Why it matters
 
-Until now, nothing responded to clicks or typing. Event listeners are the brief’s “respond to user actions” requirement, and they’re the last piece.
+Until now, nothing responded to clicks or typing, and nothing loaded on its own. Event listeners are the brief’s “respond to user actions” requirement, and `fetchComments()` starts everything. This file goes last because it runs code straight away, so every function it uses must already be loaded.
 
 #### Expected result
 
-Final checkpoint: a new comment added at the top with “Added by you” and a confirmation message.
+Final checkpoint: the comments load by themselves. Adding a comment puts it at the top with “Added by you” and a confirmation message.
 
 **Final test list.** 1. Search “dolor”: matches highlighted. 2. Pick a post. 3. View a comment. 4. Submit the empty form: errors appear. 5. Add a valid comment. 6. Edit and save. 7. Delete. 8. Show more. 9. Phone view with Ctrl+Shift+M.
 
 Hint
 
+- `confirm("Delete…?")` returns `true` for OK and `false` for Cancel.
 - Syntax: `element.addEventListener("click", functionName);`.
 - Event delegation: `event.target.closest(".action-btn")` finds the button even if you clicked text inside it, and returns `null` for clicks elsewhere.
 - `button.closest(".comment-item").dataset.id` reads the id from the row; wrap it in `Number()`.
@@ -1097,15 +914,17 @@ Hint
 
 Solution and explanation
 
-{{code js/main.js 33-92}}
+{{file js/main.js}}
 
 #### Explanation
 
+- **If you delete the comment you’re editing** `resetForm()` clears the form so you can’t save a comment that’s gone.
 - **`input` vs `change`** `input` fires on every keystroke (live search); `change` fires when a new option is picked.
 - **Event delegation** Like a receptionist: one listener on the list handles every button, including buttons added later.
 - **`closest()`** Walks up from the clicked element until it finds a match.
+- **`fetchComments()` last** The one line that starts the app. Every file before this one only got things ready.
 - **Done** Your files now match the finished project line for line.
 
-- [ ] Mark exercise 21 as done
+- [ ] Mark exercise 17 as done
 
 ## You’ve built Feedback Desk

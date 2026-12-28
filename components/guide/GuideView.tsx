@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useState } from "react";
 import type { Block, Exercise, Guide } from "@/lib/guide/parse";
 
-const STORAGE_KEY = "feedback-guide:done";
+const STORAGE_KEY = "feedback-guide:v2:done"; // v2: 17 exercises, one per file
 
 /** Inline Markdown: `code`, **bold** and [links](#anchor). */
 function Inline({ text }: { text: string }) {
