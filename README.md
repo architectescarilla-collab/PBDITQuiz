@@ -64,3 +64,11 @@ Without Redis env vars, live games use an in-memory store (fine for local testin
 3. Redeploy. Every push to `main` deploys to production, and every PR gets a preview URL.
 
 > Live games **need** Redis on Vercel. Serverless instances don't share memory, so without it players may get "Game not found".
+
+## Hidden pages
+
+Pages in `app/(hidden)/` are reachable only by typing their exact URL: nothing links to them, they have no site tabs, and they are marked `noindex` so search engines skip them. The folder name in parentheses does not appear in the URL.
+
+- `/test-hidden-page`: a plain white page that says "hello world".
+
+To add one, create `app/(hidden)/<page-name>/page.tsx`.
