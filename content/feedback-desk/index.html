@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback Desk – Comment Viewer</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Order matters: later files can override earlier ones -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/comments.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/popups.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ===== HEADER + NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#comments" class="brand">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>Feedback Desk</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#comments">Comments</a></li>
+          <li><a href="#comment-form-section">Add comment</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== INTRO ===== -->
+    <section class="intro">
+      <h1>Read, search and manage reader comments.</h1>
+      <p>Comments are loaded live from the JSONPlaceholder API. Filter them by post, search by name or text, and add, edit or remove your own.</p>
+    </section>
+
+    <!-- ===== COMMENTS LIST ===== -->
+    <section id="comments" class="comments-section" aria-labelledby="comments-heading">
+      <h2 id="comments-heading" class="visually-hidden">Comments</h2>
+
+      <!-- Search and filter tools -->
+      <div class="toolbar">
+        <div class="field field-search">
+          <label for="search-input">Search</label>
+          <input type="search" id="search-input" placeholder="Name, email or comment text" autocomplete="off">
+        </div>
+        <div class="field field-filter">
+          <label for="post-filter">Post</label>
+          <select id="post-filter">
+            <option value="all">All posts</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+
+      <!-- Loading and error messages -->
+      <div id="loading" class="state-box" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Loading comments…</p>
+      </div>
+
+      <div id="error-box" class="state-box state-error" role="alert" hidden>
+        <p id="error-message">Comments could not be loaded.</p>
+        <button type="button" id="retry-btn" class="btn btn-primary">Try again</button>
+      </div>
+
+      <!-- Comments are inserted here by js/render.js -->
+      <ol id="comment-list" class="comment-list"></ol>
+
+      <p id="empty-state" class="empty-state" hidden>No comments match your search. Try a different word or choose “All posts”.</p>
+
+      <div class="list-footer">
+        <button type="button" id="show-more-btn" class="btn btn-ghost" hidden>Show more comments</button>
+      </div>
+    </section>
+
+    <!-- ===== ADD / EDIT FORM ===== -->
+    <section id="comment-form-section" class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add a comment</h2>
+      <p class="form-hint">All fields are required.</p>
+
+      <form id="comment-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="post-id">Post number</label>
+            <input type="number" id="post-id" name="postId" min="1" max="100" placeholder="1 to 100">
+            <p class="field-error" id="post-id-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="name">Comment title</label>
+            <input type="text" id="name" name="name" maxlength="80" placeholder="A short title">
+            <p class="field-error" id="name-error"></p>
+          </div>
+
+          <div class="field field-wide">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <div class="field field-wide">
+            <label for="body">Comment</label>
+            <textarea id="body" name="body" rows="5" maxlength="500" placeholder="Write your comment"></textarea>
+            <div class="field-meta">
+              <p class="field-error" id="body-error"></p>
+              <span id="char-count" class="char-count">0 / 500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Add comment</button>
+          <button type="button" id="cancel-edit-btn" class="btn btn-ghost" hidden>Cancel editing</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this app</h2>
+      <p>Feedback Desk reads comments from <code>https://jsonplaceholder.typicode.com/comments</code>, a free practice API.</p>
+      <p>When you add, edit or delete a comment, the app sends a real POST, PUT or DELETE request. JSONPlaceholder answers as if it worked, but it does not save anything. Your changes are kept in this page only and disappear when you reload.</p>
+    </section>
+  </main>
+
+  <!-- ===== DETAILS DIALOG ===== -->
+  <dialog id="details-dialog" class="details-dialog" aria-labelledby="details-title">
+    <article>
+      <header class="details-header">
+        <p class="details-meta" id="details-meta"></p>
+        <h2 id="details-title"></h2>
+      </header>
+      <dl class="details-list">
+        <div><dt>Comment ID</dt><dd id="details-id"></dd></div>
+        <div><dt>Post number</dt><dd id="details-post"></dd></div>
+        <div><dt>Email</dt><dd id="details-email"></dd></div>
+      </dl>
+      <p id="details-body" class="details-body"></p>
+      <div class="dialog-actions">
+        <button type="button" id="details-edit-btn" class="btn btn-ghost">Edit</button>
+        <button type="button" id="details-close-btn" class="btn btn-primary">Close</button>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- ===== TOAST MESSAGE ===== -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Feedback Desk · PBDIT 1-2 Frontend Web Development Final Project</p>
+      <p>Data from JSONPlaceholder. Changes are not saved on the server.</p>
+    </div>
+  </footer>
+
+  <!-- Order matters: setup.js first, main.js last -->
+  <script src="js/setup.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Feedback Desk – responsive.css
+   Media queries. Keep this file linked LAST so it can override the others. */
+
+/* ---------- 12. Media queries (responsive design) ---------- */
+
+/* Tablets and small laptops */
+@media (max-width: 720px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comment-item {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  /* Action buttons move under the comment text */
+  .comment-actions {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Phones */
+@media (max-width: 520px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.6rem 0;
+    gap: 0.3rem;
+  }
+
+  .nav-list a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  html {
+    scroll-padding-top: 110px;
+  }
+
+  .intro {
+    padding-top: 2rem;
+  }
+
+  .form-section {
+    padding: 1.25rem;
+  }
+
+  .details-list div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .spinner {
+    animation-duration: 2s;
+  }
+}

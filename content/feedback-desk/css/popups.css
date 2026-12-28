@@ -1,0 +1,82 @@
+/* Feedback Desk – popups.css
+   Details dialog and toast message. */
+
+/* ---------- 9. Details dialog ---------- */
+.details-dialog {
+  width: min(560px, calc(100% - 2rem));
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0; /* padding is on the article so backdrop clicks are detected correctly */
+  color: var(--ink);
+}
+
+.details-dialog > article {
+  padding: 1.75rem;
+}
+
+.details-dialog::backdrop {
+  background: rgba(29, 53, 87, 0.55);
+}
+
+.details-meta {
+  color: var(--muted);
+  margin: 0 0 0.25rem;
+}
+
+.details-header h2 {
+  text-transform: capitalize;
+}
+
+.details-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.details-list div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.5rem;
+}
+
+.details-list dt {
+  font-weight: 700;
+}
+
+.details-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.details-body {
+  white-space: pre-line;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- 10. Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  background: var(--ink);
+  color: #fff;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 20;
+}
+
+.toast.is-error {
+  background: var(--danger);
+}
